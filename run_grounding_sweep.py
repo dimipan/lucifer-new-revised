@@ -61,6 +61,8 @@ SWEEP = {
     # +G here means the canonical constraint, matching the main-paper +G.
     "+D":            ("dec", False, False, False, True),
     "+G+D":          ("dec", True,  False, False, True),
+    # Appendix extra: full grounding (constraint+prior+potential) + discovery.
+    "+G-full+D":     ("dec", True,  True,  True,  True),
 }
 
 STRATEGY_KEYS = ("random_exploration", "llm_suggestion", "learned_policy")
