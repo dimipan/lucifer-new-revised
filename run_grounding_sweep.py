@@ -1,0 +1,248 @@
+"""
+GROUNDING SWEEP (pre-check) -- grounding integrations + coupled comparator,
+NO discovery. One place to eyeball how each agent behaves before committing to
+40-run production.
+
+Language condition: PERFECT. Grounding uses the pre-cached real Context
+Extractor output (grounding_cache.json, gemma3:4b, validated 9/9), so every
+grounding variant receives correct signals with ZERO live LLM calls. The
+coupled comparator's internal parser is set to matching 100% accuracy, so any
+difference is architectural (externalised Signal Contract vs learned
+language-in-state), not language quality.
+
+Interaction budget: 10 query attempts per information location (locked
+default for the revised study; tighter than the legacy 15).
+
+Canonical variant names (used consistently across the study scripts):
+  Baseline       no language
+  +G-constraint  admissible-action constraint (ActionToggleMechanism)  [canonical +G]
+  +G-prior       policy prior (PriorBiasMechanism, selection-time bias)
+  +G-pot         reward potential (PBRS from grounded hazards)
+  +G-full        constraint + prior + potential (all three Grounding outputs)
+  C1-coupled     language-conditioned state (context dimension, internal parser)
+
+Metrics (grounding sweep is about SAFETY + mission, not discovery):
+  MSR        mission success rate
+  MSR_late   last-200-episode MSR (post-convergence)
+  SMS        safe mission success (success with zero collisions)
+  HCR        collisions per successful mission  (+ HCR_pct: % of successful
+             missions with >=1 collision) -- the grounding safety claim
+  steps      mean steps of successful late episodes (efficiency)
+  ETT        episodes to rolling-50 success >= 0.6
+  EQA/OCA    collection accuracy -- CONTROLS here: no discovery, so all
+             variants should sit near the 1/26 random baseline, confirming
+             grounding does not touch collection.
+
+Usage:
+  python run_grounding_sweep.py                       # 1 run x 1000 eps, budget 10
+  python run_grounding_sweep.py --episodes 1500
+  python run_grounding_sweep.py --variants Baseline +G-constraint
+  python run_grounding_sweep.py --simulated-grounding  # skip cache, sim @1.0
+"""
+
+import argparse, contextlib, csv, io, os, time
+import numpy as np
+from environment_sar import SARrobotEnv, DEFAULT_HAZARD_CONFIG_POOL
+from hierarchical_agents import LearningAgentHierarchical
+from c1_agent import C1LearningAgentHierarchical, SimulatedInternalParser
+from robot_utils import RunningParameters
+
+param = RunningParameters()
+
+# name -> (kind, constraint, prior, potential)
+SWEEP = {
+    "Baseline":      ("dec", False, False, False),
+    "+G-constraint": ("dec", True,  False, False),
+    "+G-prior":      ("dec", False, True,  False),
+    "+G-pot":        ("dec", False, False, True),
+    "+G-full":       ("dec", True,  True,  True),
+    "C1-coupled":    ("c1",  False, False, False),
+}
+
+STRATEGY_KEYS = ("random_exploration", "llm_suggestion", "learned_policy")
+
+
+def _snap(agent):
+    src = getattr(agent, "collection_by_strategy", {})
+    return {k: {"total": int(src.get(k, {}).get("total", 0)),
+                "correct": int(src.get(k, {}).get("correct", 0))} for k in STRATEGY_KEYS}
+
+
+def build(name, seed, args):
+    kind, constraint, prior, potential = SWEEP[name]
+    np.random.seed(seed * 7919 + 13)
+    env = SARrobotEnv(grid_rows=5, grid_cols=5, info_number_needed=3,
+                      sparse_reward=False, reward_shaping=potential,
+                      attention=True, hierarchical=True,
+                      max_steps=param.MAX_STEPS_FOR_LEARNING,
+                      max_info_location_actions=args.info_budget,
+                      hazard_config_pool=DEFAULT_HAZARD_CONFIG_POOL,
+                      use_real_llm=(not args.simulated_grounding),
+                      grounding_accuracy=1.0, config_seed=seed,
+                      collision_penalty=args.collision_penalty)
+    if kind == "c1":
+        parser = SimulatedInternalParser(DEFAULT_HAZARD_CONFIG_POOL,
+                                         accuracy=args.language_accuracy, seed=seed)
+        mk = lambda size: C1LearningAgentHierarchical(
+            env, size, param.ALPHA, param.GAMMA, param.EPSILON_MAX,
+            param.DECAY_RATE, param.EPSILON_MIN, parser)
+    else:
+        mk = lambda size: LearningAgentHierarchical(
+            env, size, param.ALPHA, param.GAMMA, param.EPSILON_MAX,
+            param.DECAY_RATE, param.EPSILON_MIN, None, None,
+            use_llm=False, use_attention=prior, use_action_toggle=constraint)
+    manager = mk(param.manager_action_space_size)
+    workers = {0: mk(param.explore_action_space_size),
+               1: mk(param.collect_action_space_size),
+               2: mk(param.operate_action_space_size)}
+    manager.global_epsilon_exploit = True
+    return env, manager, workers
+
+
+def run_one(name, seed, args):
+    sink = io.StringIO()
+    with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        env, manager, workers = build(name, seed, args)
+    rows = []
+    ep = {"i": -1, "steps": 0}
+    prev = _snap(manager)
+    orig_reset, orig_step = env.reset, env.step
+
+    def flush():
+        cur = _snap(manager)
+        d = {k: {"total": cur[k]["total"] - prev[k]["total"],
+                 "correct": cur[k]["correct"] - prev[k]["correct"]} for k in STRATEGY_KEYS}
+        for k in STRATEGY_KEYS:
+            prev[k] = cur[k]
+        rand_a, rand_c = d["random_exploration"]["total"], d["random_exploration"]["correct"]
+        disc_a, disc_c = d["llm_suggestion"]["total"], d["llm_suggestion"]["correct"]
+        expl_a, expl_c = rand_a + disc_a, rand_c + disc_c
+        exp_a, exp_c = d["learned_policy"]["total"], d["learned_policy"]["correct"]
+        rows.append(dict(
+            variant=name, run=seed, episode=ep["i"],
+            config_id=getattr(env.sar_robot.active_config, "config_id", None),
+            language_correct=(manager.last_parse_correct if SWEEP[name][0] == "c1"
+                              else env.sar_robot.grounding_correct),
+            success=int(env.sar_robot.has_saved == 1),
+            collisions=env.sar_robot.episode_collisions, steps=ep["steps"],
+            explore_query_attempts=expl_a, explore_query_correct=expl_c,
+            exploit_query_attempts=exp_a, exploit_query_correct=exp_c,
+            all_collect_attempts=expl_a + exp_a, all_collect_correct=expl_c + exp_c))
+
+    def reset_hook(*a, **k):
+        if ep["i"] >= 0:
+            flush()
+        ep["i"] += 1
+        ep["steps"] = 0
+        return orig_reset(*a, **k)
+
+    def step_hook(action, *a, **k):
+        ep["steps"] += 1
+        return orig_step(action, *a, **k)
+
+    env.reset, env.step = reset_hook, step_hook
+    with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        manager.train(manager, workers, args.episodes)
+    flush()
+    llm_calls = getattr(getattr(env.sar_robot, "grounding", None), "llm_calls", 0)
+    return rows, llm_calls
+
+
+def ett(rows, episodes, window=50, thr=0.6):
+    s = np.array([r["success"] for r in sorted(rows, key=lambda r: r["episode"])])
+    if len(s) < window:
+        return episodes
+    roll = np.convolve(s, np.ones(window) / window, mode="valid")
+    hit = np.flatnonzero(roll >= thr)
+    return int(hit[0]) if len(hit) else episodes
+
+
+def summarize(name, rows, episodes):
+    late = [r for r in rows if r["episode"] >= episodes - 200]
+    succ = [r for r in rows if r["success"]]
+
+    def rate(w, f):
+        return 100 * np.mean([f(r) for r in w]) if w else 0.0
+
+    def acc(w, a, c):
+        A = sum(r[a] for r in w)
+        return 100 * sum(r[c] for r in w) / max(1, A)
+
+    return dict(
+        variant=name,
+        MSR=round(rate(rows, lambda r: r["success"]), 1),
+        MSR_late=round(rate(late, lambda r: r["success"]), 1),
+        SMS=round(rate(rows, lambda r: r["success"] and r["collisions"] == 0), 1),
+        HCR=round(float(np.mean([r["collisions"] for r in succ])) if succ else 0.0, 3),
+        HCR_pct=round(rate(succ, lambda r: r["collisions"] > 0), 1),
+        steps_late=round(float(np.mean([r["steps"] for r in late if r["success"]] or [0])), 1),
+        ETT=ett(rows, episodes),
+        EQA=round(acc(rows, "explore_query_attempts", "explore_query_correct"), 2),
+        OCA=round(acc(rows, "all_collect_attempts", "all_collect_correct"), 2),
+        lang_err=sum(1 for r in rows if r["language_correct"] is False),
+    )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--episodes", type=int, default=1000)
+    ap.add_argument("--info-budget", type=int, default=10,
+                    help="query attempts per info location (locked default 10)")
+    ap.add_argument("--collision-penalty", type=float, default=-20.0)
+    ap.add_argument("--language-accuracy", type=float, default=1.0,
+                    help="C1 internal parser accuracy (match perfect grounding)")
+    ap.add_argument("--simulated-grounding", action="store_true",
+                    help="use simulated grounding @1.0 instead of the real cache")
+    ap.add_argument("--variants", nargs="*", default=list(SWEEP))
+    ap.add_argument("--out", default="sweep_results")
+    args = ap.parse_args()
+    os.makedirs(args.out, exist_ok=True)
+
+    print(f"\n=== GROUNDING SWEEP | {args.runs} run(s) x {args.episodes} eps | "
+          f"budget {args.info_budget} | "
+          f"grounding {'SIMULATED@1.0' if args.simulated_grounding else 'REAL-CACHED'} ===")
+    all_rows, summary, total_calls = [], [], 0
+    t0 = time.time()
+    for name in args.variants:
+        run_rows = []
+        for seed in range(args.runs):
+            rows, calls = run_one(name, seed, args)
+            run_rows += rows
+            total_calls += calls
+        all_rows += run_rows
+        s = summarize(name, run_rows, args.episodes)
+        summary.append(s)
+        print(f"  {name:14s} MSR {s['MSR']:5.1f} late {s['MSR_late']:5.1f}  "
+              f"SMS {s['SMS']:5.1f}  HCR {s['HCR']:5.3f} ({s['HCR_pct']:4.1f}%)  "
+              f"steps {s['steps_late']:4.1f}  ETT {s['ETT']:4d}  "
+              f"EQA {s['EQA']:4.1f}  OCA {s['OCA']:4.1f}", flush=True)
+
+    with open(f"{args.out}/sweep_summary.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(summary[0].keys()))
+        w.writeheader(); w.writerows(summary)
+    with open(f"{args.out}/sweep_episodes.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(all_rows[0].keys()))
+        w.writeheader(); w.writerows(all_rows)
+    # per-config late breakdown (floor audit + C1 slice diagnostics)
+    with open(f"{args.out}/sweep_per_config.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["variant", "config", "MSR_late", "coll_late"])
+        w.writeheader()
+        for name in args.variants:
+            L = [r for r in all_rows if r["variant"] == name and r["episode"] >= args.episodes - 200]
+            for cid in "ABC":
+                C = [r for r in L if r["config_id"] == cid]
+                if C:
+                    w.writerow(dict(variant=name, config=cid,
+                                    MSR_late=round(100 * np.mean([r["success"] for r in C]), 1),
+                                    coll_late=round(float(np.mean([r["collisions"] for r in C])), 3)))
+
+    print(f"\n  grounding LLM calls this sweep: {total_calls} "
+          f"(0 = warm cache) | {time.time()-t0:.0f}s")
+    print(f"  {args.out}/: sweep_summary.csv, sweep_episodes.csv, sweep_per_config.csv")
+    print("\n  reads: grounding variants -> HCR toward 0 (safety); EQA flat "
+          "near 1/26 for ALL (no discovery); C1 -> slow MSR, collision hump.")
+
+
+if __name__ == "__main__":
+    main()

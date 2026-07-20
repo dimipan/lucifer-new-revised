@@ -323,4 +323,4 @@ class RunningParameters:
         self.sleeping_time = 2.0
         self.MAX_STEPS_FOR_LEARNING = 30  # Max steps per episode during training
         self.MAX_STEPS_FOR_PLANNING = 100  # Max steps per episode during planning/testing
-        self.MAX_INFO_LOCATION_ACTIONS = 15 # Max actions at each info location
+        self.MAX_INFO_LOCATION_ACTIONS = 10 # Max actions at each info location

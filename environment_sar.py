@@ -202,7 +202,7 @@ class searchANDrescueRobot:
         if self.use_real_llm and self.hazard_config_pool is None:
             # Legacy (no-pool) path only: pool-mode real grounding goes
             # through RealGroundingCache, which imports lazily on cache miss.
-            from LLM_ContextExtractor import DisasterResponseAssistant
+            from llm import DisasterResponseAssistant
             document_path = "sar_data.json"
             document_type = get_file_type(document_path)
             self.assistant = DisasterResponseAssistant(document_path, document_type)

@@ -179,39 +179,41 @@ class LearningAgentHierarchical(LearningAgentFlat):
         - Attention-based exploitation
         - Action toggle for navigation
         """
-        # Action toggle for navigation worker
-        if self.use_action_toggle and option == RobotOption.NAVIGATION.value and self.env.sar_robot.visited_information_state:
-            # Get valid actions from the toggle mechanism
-            valid_actions = self.action_toggle.get_valid_actions(state, option)
-            if self.episode_signal_pool and self.use_attention:
-                # Combined +G: mask + episode-scoped prior at selection time
-                bias = self._nav_bias_vec(state, option, worker)
-                if np.random.rand() < self.EPSILON:
-                    worker.exploration_count += 1
-                    return np.random.choice(valid_actions)
-                worker.exploitation_count += 1
-                q_values = [worker.Q_table[state][a] + bias[a] for a in valid_actions]
-                return valid_actions[int(np.argmax(q_values))]
-            return self._standard_epsilon_greedy_policy(state, option, worker, valid_actions)
+        # ------------------------------------------------------------------
+        # Signal-Contract integration for the NAVIGATION worker.
+        # All grounding channels share ONE exploration regime (ordinary
+        # epsilon-greedy). No channel flips exploration->exploitation after the
+        # trigger; the post-trigger exploit switch was removed so the three-way
+        # comparison isolates the integration CHANNEL, not the exploration mode.
+        #   constraint : restrict the admissible action set (feasibility)
+        #   prior      : add a selection-time bias B(s,a) to Q before argmax
+        #   both        : intersect the two (mask the set, bias within it)
+        # Exploration samples uniformly from the admissible set; exploitation
+        # takes argmax(Q + bias) over the admissible set.
+        # ------------------------------------------------------------------
+        nav_signal = (option == RobotOption.NAVIGATION.value
+                      and self.env.sar_robot.visited_information_state)
+        use_constraint = self.use_action_toggle and nav_signal
+        use_prior = self.use_attention and nav_signal
 
-        # Attention mechanism
-        elif self.use_attention:
-            if self.global_epsilon_exploit:
-                if not self.env.sar_robot.visited_information_state:
-                    return self._standard_epsilon_greedy_policy(state, option, worker)
-                else:
-                    worker.exploitation_count += 1
-                    return int(np.argmax(worker.Q_table[state] + self._nav_bias_vec(state, option, worker)))  # Exploit (Q + episode prior)
+        if use_constraint or use_prior:
+            valid_actions = (self.action_toggle.get_valid_actions(state, option)
+                             if use_constraint
+                             else list(range(worker.action_space_size)))
+            if np.random.rand() < self.EPSILON:
+                worker.exploration_count += 1
+                return int(np.random.choice(valid_actions))
+            worker.exploitation_count += 1
+            if use_prior:
+                bias = self._nav_bias_vec(state, option, worker)
+                q_values = [worker.Q_table[state][a] + bias[a] for a in valid_actions]
             else:
-                if not self.episode_exploit_mode:
-                    return self._standard_epsilon_greedy_policy(state, option, worker)
-                else:
-                    worker.exploitation_count += 1
-                    return int(np.argmax(worker.Q_table[state] + self._nav_bias_vec(state, option, worker)))
-                
-        # Standard epsilon-greedy with optional LLM for information collection
-        else:
-            return self._standard_epsilon_greedy_policy(state, option, worker)
+                q_values = [worker.Q_table[state][a] for a in valid_actions]
+            return int(valid_actions[int(np.argmax(q_values))])
+
+        # Standard epsilon-greedy (baseline, potential-only, collection worker,
+        # and all pre-trigger navigation).
+        return self._standard_epsilon_greedy_policy(state, option, worker)
     
 
     def _update_attention(self, manager, workers, sensor_readings): # Update attention space for all workers
@@ -340,9 +342,10 @@ class LearningAgentHierarchical(LearningAgentFlat):
                             self.input_received = True
                             print(f"Updated attention space with new information at episode {episode}")
                     
-                    # Set exploit mode for attention
-                    if self.use_attention and not self.global_epsilon_exploit:
-                        self.episode_exploit_mode = True
+                    # (Removed) post-trigger exploit switch. All grounding
+                    # channels keep ordinary epsilon-greedy exploration so the
+                    # ablation isolates the integration channel, not the
+                    # exploration regime. episode_exploit_mode is left False.
 
                 s_, r, terminated, info, step_info = self._do_hierarchical_q_learning(s, manager, workers)  # Execute hierarchical Q-learning step
 
@@ -393,14 +396,12 @@ class LearningAgentHierarchical(LearningAgentFlat):
                     if episode_mission_completed:
                         tf.summary.scalar('Collisions in Successful Episode', self.env.sar_robot.episode_collisions, step=episode)
             
-            if self.use_attention and self.global_epsilon_exploit: 
-                manager.EPSILON = self._decay_epsilon(num_episodes) if not self.env.sar_robot.visited_information_state else self._decay_epsilon_exploit()
-                for w in workers.values():
-                    w._decay_epsilon(num_episodes) if not self.env.sar_robot.visited_information_state else w._decay_epsilon_exploit()
-            else:
-                manager.EPSILON = self._decay_epsilon(num_episodes)
-                for w in workers.values():
-                    w._decay_epsilon(num_episodes)
+            # Single, uniform epsilon-decay schedule for every variant (the
+            # asymmetric post-trigger fast-decay path was removed together with
+            # the exploit switch, so no arm's exploration regime differs).
+            manager.EPSILON = self._decay_epsilon(num_episodes)
+            for w in workers.values():
+                w._decay_epsilon(num_episodes)
 
             total_rewards_per_episode[episode] = Rewards
             total_steps_per_episode[episode] = steps_cnt
