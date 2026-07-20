@@ -462,7 +462,12 @@ class LearningAgentFlat:
         metrics = {
             'total_exploration_actions': self.exploration_count,
             'total_exploitation_actions': self.exploitation_count,
-            'exploration_exploitation_ratio': self.exploration_count / (self.exploration_count + self.exploitation_count),
+            'exploration_exploitation_ratio': (
+                self.exploration_count
+                / (self.exploration_count + self.exploitation_count)
+                if (self.exploration_count + self.exploitation_count) > 0
+                else 0.0
+            ),
             'average_reward_per_episode': np.mean(total_rewards_per_episode),
             'average_steps_per_episode': np.mean(total_steps_per_episode),
             'best_episode_reward': np.max(total_rewards_per_episode),
@@ -521,7 +526,15 @@ class LearningAgentFlat:
         print("\nExploration and Exploitation Statistics:")
         print(f"Total exploration actions: {self.exploration_count}")
         print(f"Total exploitation actions: {self.exploitation_count}")
-        print(f"Final exploration/exploitation ratio: {self.exploration_count/(self.exploration_count + self.exploitation_count):.2f}")
+        total_actions = self.exploration_count + self.exploitation_count
+        exploration_ratio = (
+            self.exploration_count / total_actions
+            if total_actions > 0 else 0.0
+        )
+        print(
+            f"Final exploration/exploitation ratio: "
+            f"{exploration_ratio:.2f}"
+        )
 
         print("\nInformation Collection Statistics:") # Print training-wide collection statistics
         self.env.sar_robot.info_system.print_collection_stats()

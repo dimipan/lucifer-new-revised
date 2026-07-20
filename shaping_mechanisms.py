@@ -252,7 +252,7 @@ class RewardShapingMechanism:
         Args:
             old_state (numpy.array): Previous state
             new_state (numpy.array): Current state
-            pois (list): List of points of interest coordinates
+            fires (list): List of fire/hazard coordinates
             
         Returns:
             float: Shaping reward value
