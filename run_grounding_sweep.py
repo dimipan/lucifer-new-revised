@@ -49,14 +49,18 @@ from robot_utils import RunningParameters
 
 param = RunningParameters()
 
-# name -> (kind, constraint, prior, potential)
+# name -> (kind, constraint, prior, potential, discovery)
 SWEEP = {
-    "Baseline":      ("dec", False, False, False),
-    "+G-constraint": ("dec", True,  False, False),
-    "+G-prior":      ("dec", False, True,  False),
-    "+G-pot":        ("dec", False, False, True),
-    "+G-full":       ("dec", True,  True,  True),
-    "C1-coupled":    ("c1",  False, False, False),
+    "Baseline":      ("dec", False, False, False, False),
+    "+G-constraint": ("dec", True,  False, False, False),
+    "+G-prior":      ("dec", False, True,  False, False),
+    "+G-pot":        ("dec", False, False, True,  False),
+    "+G-full":       ("dec", True,  True,  True,  False),
+    "C1-coupled":    ("c1",  False, False, False, False),
+    # Discovery variants (real LLM via --real-discovery; simulated otherwise).
+    # +G here means the canonical constraint, matching the main-paper +G.
+    "+D":            ("dec", False, False, False, True),
+    "+G+D":          ("dec", True,  False, False, True),
 }
 
 STRATEGY_KEYS = ("random_exploration", "llm_suggestion", "learned_policy")
@@ -69,7 +73,9 @@ def _snap(agent):
 
 
 def build(name, seed, args):
-    kind, constraint, prior, potential = SWEEP[name]
+    spec = SWEEP[name]
+    kind, constraint, prior, potential = spec[0], spec[1], spec[2], spec[3]
+    discovery = spec[4] if len(spec) > 4 else False
     np.random.seed(seed * 7919 + 13)
     env = SARrobotEnv(grid_rows=5, grid_cols=5, info_number_needed=3,
                       sparse_reward=False, reward_shaping=potential,
@@ -96,6 +102,21 @@ def build(name, seed, args):
                1: mk(param.collect_action_space_size),
                2: mk(param.operate_action_space_size)}
     manager.global_epsilon_exploit = True
+
+    # Optional discovery: replaces the collection worker's random exploration
+    # branch with predictions. Real path makes live per-episode LLM calls
+    # (not memoisable); simulated path uses a fixed-accuracy stand-in.
+    if discovery:
+        if getattr(args, "real_discovery", False):
+            from LLM_InformationPredictor import InformationPredictor  # needs ollama
+            predictor = InformationPredictor(model=args.discovery_model)
+        else:
+            from discovery_sim import SimulatedInformationPredictor
+            predictor = SimulatedInformationPredictor(
+                getattr(args, "discovery_accuracy", 0.95), seed)
+        manager.use_llm = True
+        manager.info_predictor = predictor
+        manager.llm_call_times, manager.total_llm_calls, manager.total_llm_time = [], 0, 0
     return env, manager, workers
 
 
@@ -194,7 +215,14 @@ def main():
                     help="C1 internal parser accuracy (match perfect grounding)")
     ap.add_argument("--simulated-grounding", action="store_true",
                     help="use simulated grounding @1.0 instead of the real cache")
-    ap.add_argument("--variants", nargs="*", default=list(SWEEP))
+    ap.add_argument("--real-discovery", action="store_true",
+                    help="use the real InformationPredictor for +D/+G+D (needs ollama)")
+    ap.add_argument("--discovery-model", default="llama3.1")
+    ap.add_argument("--discovery-accuracy", type=float, default=0.95,
+                    help="simulated discovery accuracy when --real-discovery is off")
+    ap.add_argument("--variants", nargs="*",
+                    default=[v for v in SWEEP if not SWEEP[v][-1]],
+                    help="default excludes +D/+G+D; name them explicitly to run discovery")
     ap.add_argument("--out", default="sweep_results")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
