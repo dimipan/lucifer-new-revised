@@ -171,37 +171,78 @@ def run_one(name, seed, args):
     return rows, llm_calls
 
 
-def ett(rows, episodes, window=50, thr=0.6):
-    s = np.array([r["success"] for r in sorted(rows, key=lambda r: r["episode"])])
+def ett_run(run_rows, episodes, window=50, thr=0.6):
+    """Per-run ETT: endpoint episode of the first rolling-`window` block with
+    success rate >= thr. Returns None if the run never reaches the threshold
+    (right-censored), so callers can report THR separately."""
+    s = np.array([r["success"] for r in sorted(run_rows, key=lambda r: r["episode"])])
     if len(s) < window:
-        return episodes
+        return None
     roll = np.convolve(s, np.ones(window) / window, mode="valid")
     hit = np.flatnonzero(roll >= thr)
-    return int(hit[0]) if len(hit) else episodes
+    return int(hit[0] + window) if len(hit) else None
+
+
+def ett(rows, episodes, window=50, thr=0.6):
+    """Backwards-compatible single-sequence ETT (used only for 1-run calls)."""
+    e = ett_run(rows, episodes, window, thr)
+    return e if e is not None else episodes
 
 
 def summarize(name, rows, episodes):
-    late = [r for r in rows if r["episode"] >= episodes - 200]
-    succ = [r for r in rows if r["success"]]
+    """Aggregate PER RUN, then report mean +- population std across runs.
+    ETT is conditional on reaching the threshold; ETT_hit_pct (THR) reports the
+    fraction of runs that reached it. This replaces the earlier pooled version
+    whose ETT was computed over concatenated runs (producing values > episodes)."""
+    runs = sorted({r["run"] for r in rows})
+    by_run = {u: [r for r in rows if r["run"] == u] for u in runs}
 
-    def rate(w, f):
-        return 100 * np.mean([f(r) for r in w]) if w else 0.0
+    def per_run(fn):
+        return np.array([fn(by_run[u]) for u in runs], dtype=float)
 
-    def acc(w, a, c):
-        A = sum(r[a] for r in w)
-        return 100 * sum(r[c] for r in w) / max(1, A)
+    def msr(R):    return 100 * np.mean([r["success"] for r in R]) if R else 0.0
+    def late(R):
+        L = [r for r in R if r["episode"] >= episodes - 200]
+        return 100 * np.mean([r["success"] for r in L]) if L else 0.0
+    def sms(R):    return 100 * np.mean([r["success"] and r["collisions"] == 0 for r in R]) if R else 0.0
+    def hcr(R):
+        S = [r["collisions"] for r in R if r["success"]]
+        return float(np.mean(S)) if S else 0.0
+    def hpct(R):
+        S = [r["collisions"] > 0 for r in R if r["success"]]
+        return 100 * np.mean(S) if S else 0.0
+    def steps(R):
+        L = [r["steps"] for r in R if r["episode"] >= episodes - 200 and r["success"]]
+        return float(np.mean(L)) if L else 0.0
+    def acc(R, a, c):
+        A = sum(r[a] for r in R)
+        return 100 * sum(r[c] for r in R) / max(1, A)
+
+    def ms(fn):
+        v = per_run(fn); return round(float(v.mean()), 2), round(float(v.std()), 2)
+
+    etts = [ett_run(by_run[u], episodes) for u in runs]
+    hits = [e for e in etts if e is not None]
+    ett_mean = round(float(np.mean(hits)), 1) if hits else float("nan")
+    ett_std = round(float(np.std(hits)), 1) if hits else 0.0
+    thr_pct = round(100 * len(hits) / max(1, len(runs)), 1)
+
+    m_msr = ms(msr); m_late = ms(late); m_sms = ms(sms)
+    m_hcr = ms(hcr); m_hpct = ms(hpct); m_steps = ms(steps)
+    m_eqa = ms(lambda R: acc(R, "explore_query_attempts", "explore_query_correct"))
+    m_oca = ms(lambda R: acc(R, "all_collect_attempts", "all_collect_correct"))
 
     return dict(
-        variant=name,
-        MSR=round(rate(rows, lambda r: r["success"]), 1),
-        MSR_late=round(rate(late, lambda r: r["success"]), 1),
-        SMS=round(rate(rows, lambda r: r["success"] and r["collisions"] == 0), 1),
-        HCR=round(float(np.mean([r["collisions"] for r in succ])) if succ else 0.0, 3),
-        HCR_pct=round(rate(succ, lambda r: r["collisions"] > 0), 1),
-        steps_late=round(float(np.mean([r["steps"] for r in late if r["success"]] or [0])), 1),
-        ETT=ett(rows, episodes),
-        EQA=round(acc(rows, "explore_query_attempts", "explore_query_correct"), 2),
-        OCA=round(acc(rows, "all_collect_attempts", "all_collect_correct"), 2),
+        variant=name, n_runs=len(runs),
+        MSR=m_msr[0], MSR_std=m_msr[1],
+        MSR_late=m_late[0], MSR_late_std=m_late[1],
+        SMS=m_sms[0], SMS_std=m_sms[1],
+        HCR=m_hcr[0], HCR_std=m_hcr[1],
+        HCR_pct=m_hpct[0], HCR_pct_std=m_hpct[1],
+        steps_late=m_steps[0], steps_late_std=m_steps[1],
+        ETT=ett_mean, ETT_std=ett_std, ETT_hit_pct=thr_pct,
+        EQA=m_eqa[0], EQA_std=m_eqa[1],
+        OCA=m_oca[0], OCA_std=m_oca[1],
         lang_err=sum(1 for r in rows if r["language_correct"] is False),
     )
 
@@ -243,10 +284,11 @@ def main():
         all_rows += run_rows
         s = summarize(name, run_rows, args.episodes)
         summary.append(s)
-        print(f"  {name:14s} MSR {s['MSR']:5.1f} late {s['MSR_late']:5.1f}  "
-              f"SMS {s['SMS']:5.1f}  HCR {s['HCR']:5.3f} ({s['HCR_pct']:4.1f}%)  "
-              f"steps {s['steps_late']:4.1f}  ETT {s['ETT']:4d}  "
-              f"EQA {s['EQA']:4.1f}  OCA {s['OCA']:4.1f}", flush=True)
+        print(f"  {name:14s} MSR {s['MSR']:5.1f}±{s['MSR_std']:4.1f} "
+              f"late {s['MSR_late']:5.1f}  SMS {s['SMS']:5.1f}  "
+              f"HCR {s['HCR']:5.3f} ({s['HCR_pct']:4.1f}%)  "
+              f"steps {s['steps_late']:4.1f}  ETT {s['ETT']:6.0f}({s['ETT_hit_pct']:.0f}%)  "
+              f"EQA {s['EQA']:5.1f}  OCA {s['OCA']:5.1f}", flush=True)
 
     with open(f"{args.out}/sweep_summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(summary[0].keys()))
