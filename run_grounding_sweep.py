@@ -168,7 +168,9 @@ def run_one(name, seed, args):
         manager.train(manager, workers, args.episodes)
     flush()
     llm_calls = getattr(getattr(env.sar_robot, "grounding", None), "llm_calls", 0)
-    return rows, llm_calls
+    discovery_times = list(getattr(manager, "llm_call_times", []))
+    return rows, llm_calls, discovery_times
+    # return rows, llm_calls
 
 
 def ett_run(run_rows, episodes, window=50, thr=0.6):
@@ -273,12 +275,15 @@ def main():
     print(f"\n=== GROUNDING SWEEP | {args.runs} run(s) x {args.episodes} eps | "
           f"budget {args.info_budget} | "
           f"grounding {'SIMULATED@1.0' if args.simulated_grounding else 'REAL-CACHED'} ===")
-    all_rows, summary, total_calls = [], [], 0
+    # all_rows, summary, total_calls = [], [], 0
+    all_rows, summary, total_calls, discovery_times = [], [], 0, []
     t0 = time.time()
     for name in args.variants:
         run_rows = []
         for seed in range(args.runs):
-            rows, calls = run_one(name, seed, args)
+            # rows, calls = run_one(name, seed, args)
+            rows, calls, times = run_one(name, seed, args)
+            discovery_times.extend(times)
             run_rows += rows
             total_calls += calls
         all_rows += run_rows
@@ -314,6 +319,23 @@ def main():
     print(f"  {args.out}/: sweep_summary.csv, sweep_episodes.csv, sweep_per_config.csv")
     print("\n  reads: grounding variants -> HCR toward 0 (safety); EQA flat "
           "near 1/26 for ALL (no discovery); C1 -> slow MSR, collision hump.")
+
+
+    if discovery_times:
+        print(
+            f"  discovery LLM calls: {len(discovery_times)} | "
+            f"average: {np.mean(discovery_times):.3f}s | "
+            f"min: {np.min(discovery_times):.3f}s | "
+            f"max: {np.max(discovery_times):.3f}s"
+        )
+
+        with open(f"{args.out}/llm_latencies.csv", "w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=["call", "latency_seconds"])
+            writer.writeheader()
+            writer.writerows(
+                {"call": i, "latency_seconds": latency}
+                for i, latency in enumerate(discovery_times, start=1)
+            )
 
 
 if __name__ == "__main__":
