@@ -1,0 +1,581 @@
+{
+  "llm_benchmarks": {
+    "Standard": {
+      "accuracy": 100.0,
+      "success_rate": 100.0,
+      "time": 15.3
+    },
+    "Messy": {
+      "accuracy": 95.0,
+      "success_rate": 95.0,
+      "time": 15.3
+    },
+    "Advanced Messy": {
+      "accuracy": 93.0,
+      "success_rate": 93.0,
+      "time": 15.3
+    }
+  },
+  "parser_results": {
+    "Standard": {
+      "Enhanced Rule-Based": {
+        "summary": {
+          "avg_raw_accuracy": 75.25510204081634,
+          "avg_adjusted_accuracy": 70.94104308390021,
+          "avg_time": 0.00016113689967564175,
+          "total_hallucinations": 4,
+          "perfect_count": 2,
+          "total_tests": 14,
+          "gap_to_llm": 24.74489795918366
+        },
+        "test_cases": [
+          {
+            "input_key": "verbal_input_complex1",
+            "description": "Complex disaster scenario with eight locations (4 POI - 4 HAZ)",
+            "accuracy": 87.5,
+            "hallucinations": 0,
+            "elapsed_time": 0.0004425048828125
+          },
+          {
+            "input_key": "verbal_input_complex2",
+            "description": "Complex disaster scenario with eight locations (5 POI - 3 HAZ)",
+            "accuracy": 87.5,
+            "hallucinations": 0,
+            "elapsed_time": 0.00015306472778320312
+          },
+          {
+            "input_key": "verbal_input_simple1",
+            "description": "Simple scenario with three locations (1 POI - 2 HAZ)",
+            "accuracy": 66.66666666666666,
+            "hallucinations": 0,
+            "elapsed_time": 5.364418029785156e-05
+          },
+          {
+            "input_key": "verbal_input_simple2",
+            "description": "Simple scenario with three locations (2 POI - 1 HAZ)",
+            "accuracy": 100.0,
+            "hallucinations": 0,
+            "elapsed_time": 7.534027099609375e-05
+          },
+          {
+            "input_key": "verbal_input_complex3",
+            "description": "Complex disaster scenario with seven locations (3 POI - 4 HAZ)",
+            "accuracy": 78.57142857142857,
+            "hallucinations": 1,
+            "elapsed_time": 0.0001323223114013672
+          },
+          {
+            "input_key": "verbal_input_complex4",
+            "description": "Complex disaster scenario with six locations (4 POI - 2 HAZ)",
+            "accuracy": 83.33333333333334,
+            "hallucinations": 0,
+            "elapsed_time": 0.00011897087097167969
+          },
+          {
+            "input_key": "verbal_input_simple3",
+            "description": "Simple scenario with four locations (2 POI - 2 HAZ)",
+            "accuracy": 75.0,
+            "hallucinations": 0,
+            "elapsed_time": 8.20159912109375e-05
+          },
+          {
+            "input_key": "verbal_input_simple4",
+            "description": "Simple scenario with five locations (3 POI - 2 HAZ)",
+            "accuracy": 100.0,
+            "hallucinations": 0,
+            "elapsed_time": 9.894371032714844e-05
+          },
+          {
+            "input_key": "verbal_input_complex5",
+            "description": "Complex disaster scenario with civilian reports (6 POI - 3 HAZ)",
+            "accuracy": 77.77777777777779,
+            "hallucinations": 1,
+            "elapsed_time": 0.0002677440643310547
+          },
+          {
+            "input_key": "verbal_input_complex6",
+            "description": "Complex disaster scenario mixing official and civilian reports (5 POI - 4 HAZ)",
+            "accuracy": 66.66666666666666,
+            "hallucinations": 0,
+            "elapsed_time": 0.0002067089080810547
+          },
+          {
+            "input_key": "verbal_input_simple5",
+            "description": "Simple scenario with urgent civilian report (2 POI - 2 HAZ)",
+            "accuracy": 75.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.00010848045349121094
+          },
+          {
+            "input_key": "verbal_input_complex7",
+            "description": "Complex scenario with multiple rescue operations (7 POI - 3 HAZ)",
+            "accuracy": 75.0,
+            "hallucinations": 1,
+            "elapsed_time": 0.00020503997802734375
+          },
+          {
+            "input_key": "verbal_input_simple6",
+            "description": "Simple scenario with urgent first responder update (3 POI - 1 HAZ)",
+            "accuracy": 25.0,
+            "hallucinations": 1,
+            "elapsed_time": 0.00011801719665527344
+          },
+          {
+            "input_key": "verbal_input_complex8",
+            "description": "Complex scenario with deteriorating conditions (4 POI - 5 HAZ)",
+            "accuracy": 55.55555555555556,
+            "hallucinations": 0,
+            "elapsed_time": 0.00019311904907226562
+          }
+        ]
+      },
+      "FLAIR NER": {
+        "summary": {
+          "avg_raw_accuracy": 91.69217687074831,
+          "avg_adjusted_accuracy": 84.60034013605444,
+          "avg_time": 0.11800147805895124,
+          "total_hallucinations": 7,
+          "perfect_count": 5,
+          "total_tests": 14,
+          "gap_to_llm": 8.307823129251688
+        },
+        "test_cases": [
+          {
+            "input_key": "verbal_input_complex1",
+            "description": "Complex disaster scenario with eight locations (4 POI - 4 HAZ)",
+            "accuracy": 93.75,
+            "hallucinations": 0,
+            "elapsed_time": 0.2460625171661377
+          },
+          {
+            "input_key": "verbal_input_complex2",
+            "description": "Complex disaster scenario with eight locations (5 POI - 3 HAZ)",
+            "accuracy": 81.25,
+            "hallucinations": 0,
+            "elapsed_time": 0.11899518966674805
+          },
+          {
+            "input_key": "verbal_input_simple1",
+            "description": "Simple scenario with three locations (1 POI - 2 HAZ)",
+            "accuracy": 100.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.05525970458984375
+          },
+          {
+            "input_key": "verbal_input_simple2",
+            "description": "Simple scenario with three locations (2 POI - 1 HAZ)",
+            "accuracy": 83.33333333333334,
+            "hallucinations": 0,
+            "elapsed_time": 0.06420350074768066
+          },
+          {
+            "input_key": "verbal_input_complex3",
+            "description": "Complex disaster scenario with seven locations (3 POI - 4 HAZ)",
+            "accuracy": 92.85714285714286,
+            "hallucinations": 1,
+            "elapsed_time": 0.10802078247070312
+          },
+          {
+            "input_key": "verbal_input_complex4",
+            "description": "Complex disaster scenario with six locations (4 POI - 2 HAZ)",
+            "accuracy": 91.66666666666666,
+            "hallucinations": 1,
+            "elapsed_time": 0.09458231925964355
+          },
+          {
+            "input_key": "verbal_input_simple3",
+            "description": "Simple scenario with four locations (2 POI - 2 HAZ)",
+            "accuracy": 100.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.07771182060241699
+          },
+          {
+            "input_key": "verbal_input_simple4",
+            "description": "Simple scenario with five locations (3 POI - 2 HAZ)",
+            "accuracy": 100.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.06781983375549316
+          },
+          {
+            "input_key": "verbal_input_complex5",
+            "description": "Complex disaster scenario with civilian reports (6 POI - 3 HAZ)",
+            "accuracy": 100.0,
+            "hallucinations": 2,
+            "elapsed_time": 0.1463613510131836
+          },
+          {
+            "input_key": "verbal_input_complex6",
+            "description": "Complex disaster scenario mixing official and civilian reports (5 POI - 4 HAZ)",
+            "accuracy": 94.44444444444444,
+            "hallucinations": 1,
+            "elapsed_time": 0.16266298294067383
+          },
+          {
+            "input_key": "verbal_input_simple5",
+            "description": "Simple scenario with urgent civilian report (2 POI - 2 HAZ)",
+            "accuracy": 100.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.09814739227294922
+          },
+          {
+            "input_key": "verbal_input_complex7",
+            "description": "Complex scenario with multiple rescue operations (7 POI - 3 HAZ)",
+            "accuracy": 95.0,
+            "hallucinations": 1,
+            "elapsed_time": 0.16344547271728516
+          },
+          {
+            "input_key": "verbal_input_simple6",
+            "description": "Simple scenario with urgent first responder update (3 POI - 1 HAZ)",
+            "accuracy": 62.5,
+            "hallucinations": 1,
+            "elapsed_time": 0.09047436714172363
+          },
+          {
+            "input_key": "verbal_input_complex8",
+            "description": "Complex scenario with deteriorating conditions (4 POI - 5 HAZ)",
+            "accuracy": 88.88888888888889,
+            "hallucinations": 0,
+            "elapsed_time": 0.15827345848083496
+          }
+        ]
+      }
+    },
+    "Messy": {
+      "Enhanced Rule-Based": {
+        "summary": {
+          "avg_raw_accuracy": 20.833333333333332,
+          "avg_adjusted_accuracy": 20.833333333333332,
+          "avg_time": 7.014274597167968e-05,
+          "total_hallucinations": 0,
+          "perfect_count": 0,
+          "total_tests": 10,
+          "gap_to_llm": 74.16666666666667
+        },
+        "test_cases": [
+          {
+            "input_key": "messy_input_1",
+            "description": "Self-Correction (The 'Bakery' example)",
+            "accuracy": 0.0,
+            "hallucinations": 0,
+            "elapsed_time": 9.751319885253906e-05
+          },
+          {
+            "input_key": "messy_input_2",
+            "description": "Ambiguity & Vague Proxies",
+            "accuracy": 33.33333333333333,
+            "hallucinations": 0,
+            "elapsed_time": 0.0001010894775390625
+          },
+          {
+            "input_key": "messy_input_3",
+            "description": "Jumbled Facts & Stream-of-Consciousness",
+            "accuracy": 25.0,
+            "hallucinations": 0,
+            "elapsed_time": 5.745887756347656e-05
+          },
+          {
+            "input_key": "messy_input_4",
+            "description": "Typos & Spoken Disfluencies",
+            "accuracy": 33.33333333333333,
+            "hallucinations": 0,
+            "elapsed_time": 5.888938903808594e-05
+          },
+          {
+            "input_key": "messy_input_5",
+            "description": "Implied Status (Common Sense)",
+            "accuracy": 33.33333333333333,
+            "hallucinations": 0,
+            "elapsed_time": 4.601478576660156e-05
+          },
+          {
+            "input_key": "messy_input_6",
+            "description": "Self-Correction + Ambiguity",
+            "accuracy": 25.0,
+            "hallucinations": 0,
+            "elapsed_time": 5.078315734863281e-05
+          },
+          {
+            "input_key": "messy_input_7",
+            "description": "Contradictory Information (Implied)",
+            "accuracy": 0.0,
+            "hallucinations": 0,
+            "elapsed_time": 7.534027099609375e-05
+          },
+          {
+            "input_key": "messy_input_8",
+            "description": "Vague Proxies (Implied Status)",
+            "accuracy": 33.33333333333333,
+            "hallucinations": 0,
+            "elapsed_time": 5.984306335449219e-05
+          },
+          {
+            "input_key": "messy_input_9",
+            "description": "Self-Correction (Location Error)",
+            "accuracy": 0.0,
+            "hallucinations": 0,
+            "elapsed_time": 7.796287536621094e-05
+          },
+          {
+            "input_key": "messy_input_10",
+            "description": "Multiple Implied Proxies",
+            "accuracy": 25.0,
+            "hallucinations": 0,
+            "elapsed_time": 7.653236389160156e-05
+          }
+        ]
+      },
+      "FLAIR NER": {
+        "summary": {
+          "avg_raw_accuracy": 72.0,
+          "avg_adjusted_accuracy": 67.0,
+          "avg_time": 0.044234633445739746,
+          "total_hallucinations": 1,
+          "perfect_count": 0,
+          "total_tests": 10,
+          "gap_to_llm": 23.0
+        },
+        "test_cases": [
+          {
+            "input_key": "messy_input_1",
+            "description": "Self-Correction (The 'Bakery' example)",
+            "accuracy": 75.0,
+            "hallucinations": 1,
+            "elapsed_time": 0.059110403060913086
+          },
+          {
+            "input_key": "messy_input_2",
+            "description": "Ambiguity & Vague Proxies",
+            "accuracy": 83.33333333333334,
+            "hallucinations": 0,
+            "elapsed_time": 0.055637359619140625
+          },
+          {
+            "input_key": "messy_input_3",
+            "description": "Jumbled Facts & Stream-of-Consciousness",
+            "accuracy": 75.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.042252302169799805
+          },
+          {
+            "input_key": "messy_input_4",
+            "description": "Typos & Spoken Disfluencies",
+            "accuracy": 33.33333333333333,
+            "hallucinations": 0,
+            "elapsed_time": 0.03473401069641113
+          },
+          {
+            "input_key": "messy_input_5",
+            "description": "Implied Status (Common Sense)",
+            "accuracy": 83.33333333333334,
+            "hallucinations": 0,
+            "elapsed_time": 0.024363279342651367
+          },
+          {
+            "input_key": "messy_input_6",
+            "description": "Self-Correction + Ambiguity",
+            "accuracy": 75.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.04285287857055664
+          },
+          {
+            "input_key": "messy_input_7",
+            "description": "Contradictory Information (Implied)",
+            "accuracy": 70.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.04950904846191406
+          },
+          {
+            "input_key": "messy_input_8",
+            "description": "Vague Proxies (Implied Status)",
+            "accuracy": 83.33333333333334,
+            "hallucinations": 0,
+            "elapsed_time": 0.04017162322998047
+          },
+          {
+            "input_key": "messy_input_9",
+            "description": "Self-Correction (Location Error)",
+            "accuracy": 66.66666666666666,
+            "hallucinations": 0,
+            "elapsed_time": 0.042859792709350586
+          },
+          {
+            "input_key": "messy_input_10",
+            "description": "Multiple Implied Proxies",
+            "accuracy": 75.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.05085563659667969
+          }
+        ]
+      }
+    },
+    "Advanced Messy": {
+      "Enhanced Rule-Based": {
+        "summary": {
+          "avg_raw_accuracy": 22.5,
+          "avg_adjusted_accuracy": 22.5,
+          "avg_time": 4.4012069702148436e-05,
+          "total_hallucinations": 0,
+          "perfect_count": 0,
+          "total_tests": 10,
+          "gap_to_llm": 70.5
+        },
+        "test_cases": [
+          {
+            "input_key": "advanced_messy_1",
+            "description": "Spatial Proximity Hazard (Your Example)",
+            "accuracy": 0.0,
+            "hallucinations": 0,
+            "elapsed_time": 4.076957702636719e-05
+          },
+          {
+            "input_key": "advanced_messy_2",
+            "description": "Implied Location & Status",
+            "accuracy": 50.0,
+            "hallucinations": 0,
+            "elapsed_time": 3.504753112792969e-05
+          },
+          {
+            "input_key": "advanced_messy_3",
+            "description": "Vague Reference & Self-Correction",
+            "accuracy": 0.0,
+            "hallucinations": 0,
+            "elapsed_time": 6.556510925292969e-05
+          },
+          {
+            "input_key": "advanced_messy_4",
+            "description": "Transitive Safety (Implied POI)",
+            "accuracy": 0.0,
+            "hallucinations": 0,
+            "elapsed_time": 2.2649765014648438e-05
+          },
+          {
+            "input_key": "advanced_messy_5",
+            "description": "Multiple Hops / Chain Reasoning",
+            "accuracy": 33.33333333333333,
+            "hallucinations": 0,
+            "elapsed_time": 4.76837158203125e-05
+          },
+          {
+            "input_key": "advanced_messy_6",
+            "description": "Pronoun Resolution & Spatial Context",
+            "accuracy": 0.0,
+            "hallucinations": 0,
+            "elapsed_time": 4.315376281738281e-05
+          },
+          {
+            "input_key": "advanced_messy_7",
+            "description": "Vague Language & Common Sense Reasoning",
+            "accuracy": 33.33333333333333,
+            "hallucinations": 0,
+            "elapsed_time": 5.412101745605469e-05
+          },
+          {
+            "input_key": "advanced_messy_8",
+            "description": "Missing Entity, Spatial Query",
+            "accuracy": 50.0,
+            "hallucinations": 0,
+            "elapsed_time": 4.076957702636719e-05
+          },
+          {
+            "input_key": "advanced_messy_9",
+            "description": "Complex Self-Correction & Spatial",
+            "accuracy": 25.0,
+            "hallucinations": 0,
+            "elapsed_time": 4.363059997558594e-05
+          },
+          {
+            "input_key": "advanced_messy_10",
+            "description": "Ambiguous Spatial Reference (A Trick Test)",
+            "accuracy": 33.33333333333333,
+            "hallucinations": 0,
+            "elapsed_time": 4.673004150390625e-05
+          }
+        ]
+      },
+      "FLAIR NER": {
+        "summary": {
+          "avg_raw_accuracy": 36.666666666666664,
+          "avg_adjusted_accuracy": 30.833333333333332,
+          "avg_time": 0.03179588317871094,
+          "total_hallucinations": 3,
+          "perfect_count": 0,
+          "total_tests": 10,
+          "gap_to_llm": 56.333333333333336
+        },
+        "test_cases": [
+          {
+            "input_key": "advanced_messy_1",
+            "description": "Spatial Proximity Hazard (Your Example)",
+            "accuracy": 0.0,
+            "hallucinations": 1,
+            "elapsed_time": 0.015254020690917969
+          },
+          {
+            "input_key": "advanced_messy_2",
+            "description": "Implied Location & Status",
+            "accuracy": 25.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.021883249282836914
+          },
+          {
+            "input_key": "advanced_messy_3",
+            "description": "Vague Reference & Self-Correction",
+            "accuracy": 25.0,
+            "hallucinations": 1,
+            "elapsed_time": 0.04411816596984863
+          },
+          {
+            "input_key": "advanced_messy_4",
+            "description": "Transitive Safety (Implied POI)",
+            "accuracy": 50.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.03006887435913086
+          },
+          {
+            "input_key": "advanced_messy_5",
+            "description": "Multiple Hops / Chain Reasoning",
+            "accuracy": 16.666666666666664,
+            "hallucinations": 0,
+            "elapsed_time": 0.03745603561401367
+          },
+          {
+            "input_key": "advanced_messy_6",
+            "description": "Pronoun Resolution & Spatial Context",
+            "accuracy": 75.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.03445696830749512
+          },
+          {
+            "input_key": "advanced_messy_7",
+            "description": "Vague Language & Common Sense Reasoning",
+            "accuracy": 66.66666666666666,
+            "hallucinations": 0,
+            "elapsed_time": 0.034777164459228516
+          },
+          {
+            "input_key": "advanced_messy_8",
+            "description": "Missing Entity, Spatial Query",
+            "accuracy": 50.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.033007144927978516
+          },
+          {
+            "input_key": "advanced_messy_9",
+            "description": "Complex Self-Correction & Spatial",
+            "accuracy": 25.0,
+            "hallucinations": 0,
+            "elapsed_time": 0.030864238739013672
+          },
+          {
+            "input_key": "advanced_messy_10",
+            "description": "Ambiguous Spatial Reference (A Trick Test)",
+            "accuracy": 33.33333333333333,
+            "hallucinations": 1,
+            "elapsed_time": 0.03607296943664551
+          }
+        ]
+      }
+    }
+  }
+}

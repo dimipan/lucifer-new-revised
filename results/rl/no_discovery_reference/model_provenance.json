@@ -1,0 +1,8 @@
+{
+  "model_tag": "llama3.1",
+  "ollama_model_id": null,
+  "timestamp_utc": "2026-11-18T17:50:44.752271+00:00",
+  "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "runtime_dependencies": "see requirements_telemetry.txt",
+  "note": "No digest available; --skip-model-check may prevent detecting an updated model under the same tag"
+}

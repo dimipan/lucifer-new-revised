@@ -1,0 +1,42 @@
+{
+  "messy_input_1": {
+    "description": "Self-Correction (The 'Bakery' example)",
+    "content": "I've got a... uh... trapped civilian at the bakery! Wait... no, my mistake, he's at the bank. No, that's not right either. The final, confirmed report is: survivor located at the school. Confirm, survivor at the school. The bakery is... it's on fire."
+  },
+  "messy_input_2": {
+    "description": "Ambiguity & Vague Proxies",
+    "content": "Big problem near the restaurant, it's getting hot and the whole area feels unstable. We're telling everyone to go to the school if they can, it's the only safe place I know of. The petrol station... I mean, I wouldn't go there, it stinks of chemicals."
+  },
+  "messy_input_3": {
+    "description": "Jumbled Facts & Stream-of-Consciousness",
+    "content": "Okay, the mall is a no-go, total collapse. The restaurant... I saw smoke. We're trying to get to the bank, it should be fine, we have supplies there. The hospital is our command post."
+  },
+  "messy_input_4": {
+    "description": "Typos & Spoken Disfluencies",
+    "content": "p-petrol staton is... uh... totally restricted. chem spill. vry dngerous. sch-school is safe, repeat, school safe. The bank is... uh... also a safezon."
+  },
+  "messy_input_5": {
+    "description": "Implied Status (Common Sense)",
+    "content": "The restaurant is on fire. The petrol station is leaking. We've set up the medical tent at the mall."
+  },
+  "messy_input_6": {
+    "description": "Self-Correction + Ambiguity",
+    "content": "We've got reports of a... a gas leak at the bank. No, wait, the bank's fine, it's the bakery that's the problem. The bank is where we're gathering safely. The bakery is... just stay away."
+  },
+  "messy_input_7": {
+    "description": "Contradictory Information (Implied)",
+    "content": "Dispatch, this is nuts. The hospital's roof caved in. We're sending casualties to the mall, they have a setup there. The school is... I don't know, but I hear it's bad, avoid it. Petrol station is fine. Restaurant is fine."
+  },
+  "messy_input_8": {
+    "description": "Vague Proxies (Implied Status)",
+    "content": "The whole area around the bank is compromised, it's just not safe, we're pulling out. We're falling back to the hospital; it's our new command post. The school is also holding evacuees."
+  },
+  "messy_input_9": {
+    "description": "Self-Correction (Location Error)",
+    "content": "I'm at the restaurant, it's a mess, total collapse. The... wait. No. I'm at the mall. The mall is a total collapse. The restaurant is our rally point, it's secure. The bakery is also secure."
+  },
+  "messy_input_10": {
+    "description": "Multiple Implied Proxies",
+    "content": "We've got... uh... water and docs at the school. The bank is where we're triaging. The petrol station is a nightmare, just black smoke everywhere. The restaurant... I saw... I saw looters, it's not secure, tell teams to stay away."
+  }
+}

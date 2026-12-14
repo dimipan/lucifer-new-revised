@@ -1,31 +1,7 @@
-# Core LangChain packages
-langchain
-langchain-community
-langchain-ollama
-langchain-chroma
-chromadb
-jq
-
-# Data handling & plotting
-pandas
-numpy
-matplotlib
-seaborn
-
-# ML & RL tools
-tensorflow==2.16.1  # Compatible with Python 3.10
-tqdm
-scipy
-termcolor
-gymnasium
-
-# PyTorch with CUDA 11.8 support
-torch
-torchvision
-torchaudio
---extra-index-url https://download.pytorch.org/whl/cu118
-
-# Optional: if using classic Gym environments
-# gymnasium[classic-control]
-# gymnasium[box2d]
-# gymnasium[atari]
+# Stages 1, 4, 7, 8 (tested with Python 3.10)
+gymnasium==1.4.0
+matplotlib==3.10.9
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+tqdm==4.70.1

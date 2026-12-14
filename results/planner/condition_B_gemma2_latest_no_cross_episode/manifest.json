@@ -1,0 +1,27 @@
+{
+  "client": "A* planner",
+  "discovery_service": "telemetry v5.3 focused",
+  "condition": "B",
+  "advisor": "real",
+  "model": "gemma2:latest",
+  "memory": "no-cross-episode",
+  "runs": 10,
+  "episodes": 40,
+  "info_budget": 10,
+  "variants": [
+    "+D"
+  ],
+  "items": "random per trial (run_grounding_sweep.trial_items)",
+  "trial_items": {
+    "0": "TLW",
+    "1": "CIK",
+    "2": "UCE",
+    "3": "RIO",
+    "4": "MCH",
+    "5": "VQB",
+    "6": "XKJ",
+    "7": "DFG",
+    "8": "ZON",
+    "9": "AJP"
+  }
+}

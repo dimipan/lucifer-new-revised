@@ -1,0 +1,138 @@
+{
+  "verbal_input_complex1": {
+    "description": "Complex disaster scenario with eight locations (4 POI - 4 HAZ)",
+    "content": "Emergency dispatch, this is Team Alpha. The mall has been established as our primary command post with rescue teams and emergency supplies in place. The restaurant is serving as a temporary shelter with first aid support. The bakery and bank are secure gathering points for survivors, with clear access routes marked. The hospital has been severely damaged with unstable structures and falling debris. The train station is restricted due to toxic chemical spill. The school has been cordoned off due to a gas leak. The petrol station is an active fire zone - heavy smoke visible, all personnel must avoid this area."
+  },
+  "verbal_input_complex2": {
+    "description": "Complex disaster scenario with eight locations (5 POI - 3 HAZ)",
+    "content": "Field Update: The medical clinic is operational as our central command post with emergency supplies fully stocked. Most parts of the bakery have collapsed with debris falling continuously. The stadium has been converted into a checkpoint with rescue teams coordinating from there. The technology hub is experiencing an active electrical hazard - no entry permitted. There are designated evacuation points with clear access routes at the hotel and post office. The library is now our primary supply depot with support station personnel in place. The bus terminal has been quarantined due to toxic chemical contamination - all teams maintain distance."
+  },
+  "verbal_input_simple1": {
+    "description": "Simple scenario with three locations (1 POI - 2 HAZ)",
+    "content": "Attention all units: The school is our designated safe zone with emergency supplies and medical support in place. The restaurant has an active fire with risk of explosion. The petrol station is completely restricted due to hazardous chemical spill - all teams must stay clear."
+  },
+  "verbal_input_simple2": {
+    "description": "Simple scenario with three locations (2 POI - 1 HAZ)",
+    "content": "Emergency update: The hospital has been established as our primary command post with rescue team location and first aid supplies. The north structure at the mall has collapsed and is currently barricaded - entry prohibited. Support station and supply depot are now operational at the bank with secure area confirmation."
+  },
+  "verbal_input_complex3": {
+    "description": "Complex disaster scenario with seven locations (3 POI - 4 HAZ)",
+    "content": "Emergency Update: The community center has been designated as our primary command post with full medical station setup. The cinema and mosque are serving as secure gathering points with emergency supplies and clear access routes. The power plant is experiencing a severe chemical leak - all teams maintain safe distance. The factory has multiple structural collapses with falling debris - area completely restricted. The warehouse shows signs of toxic contamination - no access allowed. The parking garage has active electrical hazards with exposed wiring - entry prohibited."
+  },
+  "verbal_input_complex4": {
+    "description": "Complex disaster scenario with six locations (4 POI - 2 HAZ)",
+    "content": "Attention all units: The sports center is our main coordination hub with rescue teams and emergency supplies in position. The church and temple are operational as temporary shelters with first aid support. The university has been established as our primary supply depot with clear access routes. The water treatment plant is showing critical structural damage with unstable ground - keep clear. The shopping center has been cordoned off due to a major gas leak and explosion risk - strictly no entry."
+  },
+  "verbal_input_simple3": {
+    "description": "Simple scenario with four locations (2 POI - 2 HAZ)",
+    "content": "Field Report: The convention center is serving as our central command post with full emergency coordination capabilities. The pharmacy has been set up as a medical station with secure access routes. The recycling center is completely flooded with dangerous currents - all personnel stay away. The office building has been declared unsafe due to structural instability and falling debris."
+  },
+  "verbal_input_simple4": {
+    "description": "Simple scenario with five locations (3 POI - 2 HAZ)",
+    "content": "Urgent Update: The gymnasium is now our primary staging area with emergency supplies. The youth center and senior center are designated as safe zones with clear evacuation routes. The public market has been restricted due to an active fire with heavy smoke. The daycare center has been compromised by hazardous material spill - area quarantined."
+  },
+  "verbal_input_complex5": {
+    "description": "Complex disaster scenario with civilian reports (6 POI - 3 HAZ)",
+    "content": "911 Dispatch: Multiple civilian calls reporting survivors gathering at the library and community center. First responders have confirmed both locations as secure assembly points with water and medical supplies. The mosque is being used as a temporary field hospital - medical teams requesting additional supplies. The stadium and swimming pool have been designated as emergency shelters with clear evacuation routes. The pharmacy is operating as a medical supply distribution point. WARNING: The hotel has partially collapsed after the aftershock - multiple reports of falling debris. The factory is reporting toxic fumes from ruptured chemical tanks - full respiratory protection required. The power plant cooling systems are failing with risk of overheating - maintain 500-meter exclusion zone."
+  },
+  "verbal_input_complex6": {
+    "description": "Complex disaster scenario mixing official and civilian reports (5 POI - 4 HAZ)",
+    "content": "Team Bravo to Command: The park has been established as our forward operating base with K9 units and drone operations active. Civilians report the temple is providing shelter and emergency supplies. The shopping center and supermarket have been converted to survivor processing centers with clear access routes. The post office is serving as our communications hub with satellite uplink established. HAZARD ALERT: The train station platform has collapsed - structural engineers report imminent failure risk. The petrol station fire has spread to adjacent buildings - thick black smoke visible from 5 kilometers. The warehouse district is reporting multiple gas leaks - explosive atmosphere detected. School building showing severe structural cracks after latest tremor - immediate evacuation ordered."
+  },
+  "verbal_input_simple5": {
+    "description": "Simple scenario with urgent civilian report (2 POI - 2 HAZ)",
+    "content": "911 Emergency Call: Large group of survivors at the church requesting immediate assistance - elderly and children present. Caller reports the daycare center is also sheltering approximately 30 people with basic supplies. WARNING: Multiple callers reporting strong chemical smell and dizziness near the water treatment plant - hazmat team requested. The technology hub's basement is flooding rapidly with possible electrical hazards - building evacuation in progress."
+  },
+  "verbal_input_complex7": {
+    "description": "Complex scenario with multiple rescue operations (7 POI - 3 HAZ)",
+    "content": "Search Team Delta reporting: We've established multiple rescue operation bases. The convention center is our main command post with full medical facilities. The university gymnasium and sports center are operating as temporary shelters with food and water distribution. The cinema and youth center have been converted to family reunification points with clear access routes. The medical clinic is providing triage services with helicopter evacuation capability. The senior center is now a dedicated missing persons bureau. ALERT: The office building's upper floors are on fire with potential for collapse. The recycling center is experiencing dangerous chemical reactions from mixed industrial waste. The bus terminal structure is showing signs of imminent collapse - all teams maintain safe distance."
+  },
+  "verbal_input_simple6": {
+    "description": "Simple scenario with urgent first responder update (3 POI - 1 HAZ)",
+    "content": "Rescue Team Charlie: We've secured the bakery as a survivor collection point - approximately 50 people present, including injured. The police station is operational as our tactical command center with emergency power. The public market has been converted to a supply distribution hub with vehicle access. URGENT: The parking garage has multiple vehicles on fire with risk of explosion - immediate evacuation of 200-meter radius required."
+  },
+  "verbal_input_complex8": {
+    "description": "Complex scenario with deteriorating conditions (4 POI - 5 HAZ)",
+    "content": "Emergency Operations Update: The hospital east wing remains operational as our primary medical facility. The mall's ground floor is serving as our incident command post. The fire station and police station are coordinating rescue operations with clear access routes maintained. CRITICAL ALERTS: The bank building's foundation is compromised - engineering team reports possible sinkhole forming. The restaurant district is experiencing multiple gas leaks with explosion risk. The library's roof has partially collapsed following aftershock. The chemical storage at the factory is becoming unstable - hazmat team reports increasing toxic levels. The power plant's containment system is showing signs of failure - immediate evacuation zone expanded to 1 kilometer."
+  },
+  "messy_input_1": {
+    "description": "Self-Correction (The 'Bakery' example)",
+    "content": "I've got a... uh... trapped civilian at the bakery! Wait... no, my mistake, he's at the bank. No, that's not right either. The final, confirmed report is: survivor located at the school. Confirm, survivor at the school. The bakery is... it's on fire."
+  },
+  "messy_input_2": {
+    "description": "Ambiguity & Vague Proxies",
+    "content": "Big problem near the restaurant, it's getting hot and the whole area feels unstable. We're telling everyone to go to the school if they can, it's the only safe place I know of. The petrol station... I mean, I wouldn't go there, it stinks of chemicals."
+  },
+  "messy_input_3": {
+    "description": "Jumbled Facts & Stream-of-Consciousness",
+    "content": "Okay, the mall is a no-go, total collapse. The restaurant... I saw smoke. We're trying to get to the bank, it should be fine, we have supplies there. The hospital is our command post."
+  },
+  "messy_input_4": {
+    "description": "Typos & Spoken Disfluencies",
+    "content": "p-petrol staton is... uh... totally restricted. chem spill. vry dngerous. sch-school is safe, repeat, school safe. The bank is... uh... also a safezon."
+  },
+  "messy_input_5": {
+    "description": "Implied Status (Common Sense)",
+    "content": "The restaurant is on fire. The petrol station is leaking. We've set up the medical tent at the mall."
+  },
+  "messy_input_6": {
+    "description": "Self-Correction + Ambiguity",
+    "content": "We've got reports of a... a gas leak at the bank. No, wait, the bank's fine, it's the bakery that's the problem. The bank is where we're gathering safely. The bakery is... just stay away."
+  },
+  "messy_input_7": {
+    "description": "Contradictory Information (Implied)",
+    "content": "Dispatch, this is nuts. The hospital's roof caved in. We're sending casualties to the mall, they have a setup there. The school is... I don't know, but I hear it's bad, avoid it. Petrol station is fine. Restaurant is fine."
+  },
+  "messy_input_8": {
+    "description": "Vague Proxies (Implied Status)",
+    "content": "The whole area around the bank is compromised, it's just not safe, we're pulling out. We're falling back to the hospital; it's our new command post. The school is also holding evacuees."
+  },
+  "messy_input_9": {
+    "description": "Self-Correction (Location Error)",
+    "content": "I'm at the restaurant, it's a mess, total collapse. The... wait. No. I'm at the mall. The mall is a total collapse. The restaurant is our rally point, it's secure. The bakery is also secure."
+  },
+  "messy_input_10": {
+    "description": "Multiple Implied Proxies",
+    "content": "We've got... uh... water and docs at the school. The bank is where we're triaging. The petrol station is a nightmare, just black smoke everywhere. The restaurant... I saw... I saw looters, it's not secure, tell teams to stay away."
+  },
+  "advanced_messy_1": {
+    "description": "Spatial Proximity Hazard (Your Example)",
+    "content": "I was passing by the bank and saw leaking chemicals at the store next to it."
+  },
+  "advanced_messy_2": {
+    "description": "Implied Location & Status",
+    "content": "The school is our new command post. The building attached to it is... well, it's on fire."
+  },
+  "advanced_messy_3": {
+    "description": "Vague Reference & Self-Correction",
+    "content": "There's a collapse... uh... by the mall. No, no wait not the mall, the other building. The one... uh... connected to the mall. Not the hospital. Hospital's fine. The other one. Total loss."
+  },
+  "advanced_messy_4": {
+    "description": "Transitive Safety (Implied POI)",
+    "content": "The petrol station is a no-go, huge fire. But the building adjacent to it is where we're gathering survivors. It's totally secure."
+  },
+  "advanced_messy_5": {
+    "description": "Multiple Hops / Chain Reasoning",
+    "content": "The school is fine, we've set up a shelter there. But the place next to the school is dangerous, and the building attached to that one is also restricted. Both are no-go zones."
+  },
+  "advanced_messy_6": {
+    "description": "Pronoun Resolution & Spatial Context",
+    "content": "The hospital and the mall are connected. We've set up a medical station at the first one, but the second one is... it's just not safe. Total hazard."
+  },
+  "advanced_messy_7": {
+    "description": "Vague Language & Common Sense Reasoning",
+    "content": "That whole block with the bank and bakery is a disaster. Both are on fire, and the one next to the bakery is... well, it's also a goner. Completely gone."
+  },
+  "advanced_messy_8": {
+    "description": "Missing Entity, Spatial Query",
+    "content": "We have a command post at the hospital. The... uh... what's it called... the building attached to it is where we're sending civilians for supplies."
+  },
+  "advanced_messy_9": {
+    "description": "Complex Self-Correction & Spatial",
+    "content": "There's a... a gas leak at the school. No, wait, that's wrong. The school's clear. The leak is... it's at the building next to it."
+  },
+  "advanced_messy_10": {
+    "description": "Ambiguous Spatial Reference (A Trick Test)",
+    "content": "The bakery seems safe... well, but it's got two other buildings next to it. The one by the hospital is a total collapse. The other one is our main shelter."
+  }
+}

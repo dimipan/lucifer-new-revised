@@ -1,0 +1,11 @@
+# Stages 2, 3, 5, 6 (in addition to requirements.txt; tested with Python 3.10)
+chromadb==1.5.9
+flair==0.15.1
+jq==1.13.0
+langchain==0.3.30
+langchain-chroma==0.2.6
+langchain-community==0.3.31
+langchain-core==0.3.86
+langchain-ollama==0.3.10
+langchain-text-splitters==0.3.11
+tiktoken==0.14.0

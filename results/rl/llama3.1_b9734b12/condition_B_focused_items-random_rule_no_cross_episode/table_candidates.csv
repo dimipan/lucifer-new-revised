@@ -1,0 +1,2 @@
+variant,n_runs,MSR,MSR_std,MSR_late,MSR_late_std,SMS,SMS_std,HCR,HCR_std,ETT_cond,ETT_cond_std,ETT_hit_pct,ETT,ETT_std,EQA,EQA_std,OCA,OCA_std,acquisition_pct,success_given_acquisition_pct,total_wrong_queries,acquisition90_ett_cond,acquisition90_hit_pct,advisor_calls,invalid_outputs,nonstrict_outputs,advisor_errors,avoidable_errors
++D,40,14.355,1.716,45.438,7.919,4.838,0.969,0.687,0.038,925.548,40.998,77.5,942.525,47.91,4.445,0.821,79.672,1.285,62.805,22.851,546.7,509.5,100.0,564.425,0.0,0.0,539.4,0.0

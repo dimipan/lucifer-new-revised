@@ -1,0 +1,4 @@
+variant,config,n_runs,MSR_late,MSR_late_std,coll_late,coll_late_std
++D,A,40,46.406,8.368,0.377,0.106
++D,B,40,45.283,7.641,0.401,0.087
++D,C,40,44.653,9.63,0.197,0.084

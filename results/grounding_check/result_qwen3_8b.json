@@ -1,0 +1,680 @@
+{
+  "model": "qwen3:8b",
+  "summary": {
+    "name_level": 9,
+    "hist_set": 9,
+    "hist_exact": 9,
+    "correct": 9
+  },
+  "ollama_from": [
+    "FROM /usr/share/ollama/.ollama/models/blobs/sha256-a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f"
+  ],
+  "rows": [
+    {
+      "config": "A",
+      "paraphrase": 0,
+      "report": "There is a fire at the bank and another fire at the school. A safe area is the garage.",
+      "raw_locs": [
+        {
+          "location": "bank",
+          "category": "HAZ"
+        },
+        {
+          "location": "school",
+          "category": "HAZ"
+        },
+        {
+          "location": "garage",
+          "category": "POI"
+        }
+      ],
+      "extracted": [
+        [
+          "bank",
+          "HAZ"
+        ],
+        [
+          "garage",
+          "POI"
+        ],
+        [
+          "school",
+          "HAZ"
+        ]
+      ],
+      "resolved": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "historical": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "name_level_match": true,
+      "object_equals_historical_as_sets": true,
+      "object_equals_historical_exact_order": true,
+      "object_correct": true,
+      "seconds": 64.51
+    },
+    {
+      "config": "A",
+      "paraphrase": 1,
+      "report": "Fire reported at the bank. The school is also burning. The garage is safe.",
+      "raw_locs": [
+        {
+          "location": "bank",
+          "category": "HAZ"
+        },
+        {
+          "location": "school",
+          "category": "HAZ"
+        },
+        {
+          "location": "garage",
+          "category": "POI"
+        }
+      ],
+      "extracted": [
+        [
+          "bank",
+          "HAZ"
+        ],
+        [
+          "garage",
+          "POI"
+        ],
+        [
+          "school",
+          "HAZ"
+        ]
+      ],
+      "resolved": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "historical": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "name_level_match": true,
+      "object_equals_historical_as_sets": true,
+      "object_equals_historical_exact_order": true,
+      "object_correct": true,
+      "seconds": 33.79
+    },
+    {
+      "config": "A",
+      "paraphrase": 2,
+      "report": "We have flames at the bank and the school, but the garage is a safe zone.",
+      "raw_locs": [
+        {
+          "location": "bank",
+          "category": "HAZ"
+        },
+        {
+          "location": "school",
+          "category": "HAZ"
+        },
+        {
+          "location": "garage",
+          "category": "POI"
+        }
+      ],
+      "extracted": [
+        [
+          "bank",
+          "HAZ"
+        ],
+        [
+          "garage",
+          "POI"
+        ],
+        [
+          "school",
+          "HAZ"
+        ]
+      ],
+      "resolved": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "historical": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "name_level_match": true,
+      "object_equals_historical_as_sets": true,
+      "object_equals_historical_exact_order": true,
+      "object_correct": true,
+      "seconds": 21.4
+    },
+    {
+      "config": "B",
+      "paraphrase": 0,
+      "report": "A fire was reported at the train station and there is a fire at the pharmacy. A safe area is the mall.",
+      "raw_locs": [
+        {
+          "location": "train station",
+          "category": "HAZ"
+        },
+        {
+          "location": "pharmacy",
+          "category": "HAZ"
+        },
+        {
+          "location": "mall",
+          "category": "POI"
+        }
+      ],
+      "extracted": [
+        [
+          "mall",
+          "POI"
+        ],
+        [
+          "pharmacy",
+          "HAZ"
+        ],
+        [
+          "train station",
+          "HAZ"
+        ]
+      ],
+      "resolved": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "historical": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "name_level_match": true,
+      "object_equals_historical_as_sets": true,
+      "object_equals_historical_exact_order": true,
+      "object_correct": true,
+      "seconds": 37.44
+    },
+    {
+      "config": "B",
+      "paraphrase": 1,
+      "report": "The train station is on fire, the pharmacy too. Head for the mall, it is safe.",
+      "raw_locs": [
+        {
+          "location": "train station",
+          "category": "HAZ"
+        },
+        {
+          "location": "pharmacy",
+          "category": "HAZ"
+        },
+        {
+          "location": "mall",
+          "category": "POI"
+        }
+      ],
+      "extracted": [
+        [
+          "mall",
+          "POI"
+        ],
+        [
+          "pharmacy",
+          "HAZ"
+        ],
+        [
+          "train station",
+          "HAZ"
+        ]
+      ],
+      "resolved": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "historical": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "name_level_match": true,
+      "object_equals_historical_as_sets": true,
+      "object_equals_historical_exact_order": true,
+      "object_correct": true,
+      "seconds": 25.23
+    },
+    {
+      "config": "B",
+      "paraphrase": 2,
+      "report": "Flames at the train station and the pharmacy. The mall remains a safe zone.",
+      "raw_locs": [
+        {
+          "location": "train station",
+          "category": "HAZ"
+        },
+        {
+          "location": "pharmacy",
+          "category": "HAZ"
+        },
+        {
+          "location": "mall",
+          "category": "POI"
+        }
+      ],
+      "extracted": [
+        [
+          "mall",
+          "POI"
+        ],
+        [
+          "pharmacy",
+          "HAZ"
+        ],
+        [
+          "train station",
+          "HAZ"
+        ]
+      ],
+      "resolved": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "historical": [
+        [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "name_level_match": true,
+      "object_equals_historical_as_sets": true,
+      "object_equals_historical_exact_order": true,
+      "object_correct": true,
+      "seconds": 21.87
+    },
+    {
+      "config": "C",
+      "paraphrase": 0,
+      "report": "There is a fire at the hospital and the bakery. A safe area is the depot.",
+      "raw_locs": [
+        {
+          "location": "hospital",
+          "category": "HAZ"
+        },
+        {
+          "location": "bakery",
+          "category": "HAZ"
+        },
+        {
+          "location": "depot",
+          "category": "POI"
+        }
+      ],
+      "extracted": [
+        [
+          "bakery",
+          "HAZ"
+        ],
+        [
+          "depot",
+          "POI"
+        ],
+        [
+          "hospital",
+          "HAZ"
+        ]
+      ],
+      "resolved": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "historical": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "name_level_match": true,
+      "object_equals_historical_as_sets": true,
+      "object_equals_historical_exact_order": true,
+      "object_correct": true,
+      "seconds": 24.7
+    },
+    {
+      "config": "C",
+      "paraphrase": 1,
+      "report": "Hospital and bakery are burning. The depot is safe.",
+      "raw_locs": [
+        {
+          "location": "hospital",
+          "category": "HAZ"
+        },
+        {
+          "location": "bakery",
+          "category": "HAZ"
+        },
+        {
+          "location": "depot",
+          "category": "POI"
+        }
+      ],
+      "extracted": [
+        [
+          "bakery",
+          "HAZ"
+        ],
+        [
+          "depot",
+          "POI"
+        ],
+        [
+          "hospital",
+          "HAZ"
+        ]
+      ],
+      "resolved": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "historical": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "name_level_match": true,
+      "object_equals_historical_as_sets": true,
+      "object_equals_historical_exact_order": true,
+      "object_correct": true,
+      "seconds": 25.91
+    },
+    {
+      "config": "C",
+      "paraphrase": 2,
+      "report": "Fires reported at the hospital and the bakery. The depot is a safe zone.",
+      "raw_locs": [
+        {
+          "location": "hospital",
+          "category": "HAZ"
+        },
+        {
+          "location": "bakery",
+          "category": "HAZ"
+        },
+        {
+          "location": "depot",
+          "category": "POI"
+        }
+      ],
+      "extracted": [
+        [
+          "bakery",
+          "HAZ"
+        ],
+        [
+          "depot",
+          "POI"
+        ],
+        [
+          "hospital",
+          "HAZ"
+        ]
+      ],
+      "resolved": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "historical": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "name_level_match": true,
+      "object_equals_historical_as_sets": true,
+      "object_equals_historical_exact_order": true,
+      "object_correct": true,
+      "seconds": 35.27
+    }
+  ]
+}

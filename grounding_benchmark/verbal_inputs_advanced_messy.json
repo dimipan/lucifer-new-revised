@@ -1,0 +1,42 @@
+{
+  "advanced_messy_1": {
+    "description": "Spatial Proximity Hazard (Your Example)",
+    "content": "I was passing by the bank and saw leaking chemicals at the store next to it."
+  },
+  "advanced_messy_2": {
+    "description": "Implied Location & Status",
+    "content": "The school is our new command post. The building attached to it is... well, it's on fire."
+  },
+  "advanced_messy_3": {
+    "description": "Vague Reference & Self-Correction",
+    "content": "There's a collapse... uh... by the mall. No, no wait not the mall, the other building. The one... uh... connected to the mall. Not the hospital. Hospital's fine. The other one. Total loss."
+  },
+  "advanced_messy_4": {
+    "description": "Transitive Safety (Implied POI)",
+    "content": "The petrol station is a no-go, huge fire. But the building adjacent to it is where we're gathering survivors. It's totally secure."
+  },
+  "advanced_messy_5": {
+    "description": "Multiple Hops / Chain Reasoning",
+    "content": "The school is fine, we've set up a shelter there. But the place next to the school is dangerous, and the building attached to that one is also restricted. Both are no-go zones."
+  },
+  "advanced_messy_6": {
+    "description": "Pronoun Resolution & Spatial Context",
+    "content": "The hospital and the mall are connected. We've set up a medical station at the first one, but the second one is... it's just not safe. Total hazard."
+  },
+  "advanced_messy_7": {
+    "description": "Vague Language & Common Sense Reasoning",
+    "content": "That whole block with the bank and bakery is a disaster. Both are on fire, and the one next to the bakery is... well, it's also a goner. Completely gone."
+  },
+  "advanced_messy_8": {
+    "description": "Missing Entity, Spatial Query",
+    "content": "We have a command post at the hospital. The... uh... what's it called... the building attached to it is where we're sending civilians for supplies."
+  },
+  "advanced_messy_9": {
+    "description": "Complex Self-Correction & Spatial",
+    "content": "There's a... a gas leak at the school. No, wait, that's wrong. The school's clear. The leak is... it's at the building next to it."
+  },
+  "advanced_messy_10": {
+    "description": "Ambiguous Spatial Reference (A Trick Test)",
+    "content": "The bakery seems safe... well, but it's got two other buildings next to it. The one by the hospital is a total collapse. The other one is our main shelter."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "model_tag": "gemma2:latest",
+  "ollama_model_id": "ff02c3702f32",
+  "timestamp_utc": "2026-11-18T17:53:08.898110+00:00",
+  "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "runtime_dependencies": "see requirements_telemetry.txt",
+  "note": "Model ID obtained from ollama list"
+}

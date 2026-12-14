@@ -1,0 +1,4 @@
+variant,n_runs,MSR,MSR_std,MSR_late,MSR_late_std,SMS,SMS_std,HCR,HCR_std,ETT_cond,ETT_cond_std,ETT_hit_pct,ETT,ETT_std,EQA,EQA_std,OCA,OCA_std,acquisition_pct,success_given_acquisition_pct,total_wrong_queries,acquisition90_ett_cond,acquisition90_hit_pct,advisor_calls,invalid_outputs,nonstrict_outputs,advisor_errors,avoidable_errors
++D,40,14.568,1.715,45.862,8.322,4.865,1.046,0.686,0.041,921.424,39.637,82.5,935.35,47.015,87.384,3.612,98.318,0.498,62.902,23.158,36.85,510.5,100.0,250.825,0.0,0.0,31.95,0.0
++G+D,40,23.593,1.431,41.737,4.977,23.593,1.431,0.0,0.0,756.571,132.894,70.0,829.9,157.826,87.406,3.618,98.315,0.5,62.828,37.555,36.85,509.525,100.0,250.825,0.0,0.0,31.95,0.0
++G-full+D,40,60.6,0.709,97.787,0.941,60.6,0.709,0.0,0.0,427.25,17.33,100.0,427.25,17.33,87.456,3.635,98.316,0.498,62.852,96.417,36.85,514.2,100.0,252.175,0.0,0.0,31.95,0.0

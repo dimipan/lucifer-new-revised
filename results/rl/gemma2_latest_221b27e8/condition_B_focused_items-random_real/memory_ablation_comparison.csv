@@ -1,0 +1,9 @@
+metric,memory_mean,memory_std,no_cross_episode_mean,no_cross_episode_std,memory_minus_control
+EQA,87.622,4.477,5.784,10.42,81.838
+OCA,98.303,0.639,79.273,4.008,19.03
+MSR,14.945,1.625,14.295,1.535,0.65
+SMS,5.12,1.049,4.88,1.006,0.24
+acquisition_pct,63.215,0.753,62.435,0.823,0.78
+total_wrong_queries,37.2,14.127,562.425,123.396,-525.225
+advisor_errors,31.4,12.161,549.125,120.57,-517.725
+avoidable_errors,0.4,0.8,0.0,0.0,0.4

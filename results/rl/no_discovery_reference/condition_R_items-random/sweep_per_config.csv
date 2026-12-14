@@ -1,0 +1,10 @@
+variant,config,n_runs,MSR_late,MSR_late_std,coll_late,coll_late_std
+Baseline,A,40,44.903,8.474,0.383,0.069
+Baseline,B,40,46.351,10.057,0.372,0.11
+Baseline,C,40,45.854,9.453,0.227,0.077
++G-constraint,A,40,32.055,9.412,0.0,0.0
++G-constraint,B,40,22.464,7.938,0.0,0.0
++G-constraint,C,40,65.193,8.776,0.0,0.0
++G-full,A,40,98.194,1.681,0.0,0.0
++G-full,B,40,97.097,1.866,0.0,0.0
++G-full,C,40,97.826,1.76,0.0,0.0

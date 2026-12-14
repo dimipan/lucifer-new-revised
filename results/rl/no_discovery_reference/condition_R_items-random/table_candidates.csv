@@ -1,0 +1,4 @@
+variant,n_runs,MSR,MSR_std,MSR_late,MSR_late_std,SMS,SMS_std,HCR,HCR_std,ETT_cond,ETT_cond_std,ETT_hit_pct,ETT,ETT_std,EQA,EQA_std,OCA,OCA_std,acquisition_pct,success_given_acquisition_pct,total_wrong_queries,acquisition90_ett_cond,acquisition90_hit_pct,advisor_calls,invalid_outputs,nonstrict_outputs,advisor_errors,avoidable_errors
+Baseline,40,14.432,1.715,45.688,8.136,5.025,1.1,0.673,0.046,926.0,47.475,92.5,931.625,49.75,3.961,0.718,79.317,1.272,62.62,23.032,556.65,510.375,100.0,nan,nan,nan,nan,nan
++G-constraint,40,22.758,1.45,40.5,5.716,22.758,1.45,0.0,0.0,740.393,143.293,70.0,818.575,169.22,3.907,0.914,79.407,1.236,62.43,36.462,552.125,511.075,100.0,nan,nan,nan,nan,nan
++G-full,40,60.375,0.735,97.713,1.14,60.375,0.735,0.0,0.0,426.5,12.82,100.0,426.5,12.82,3.977,0.837,79.368,1.328,62.59,96.464,554.9,511.325,100.0,nan,nan,nan,nan,nan

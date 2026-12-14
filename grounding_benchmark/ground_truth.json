@@ -1,0 +1,282 @@
+{
+        "verbal_input_complex1": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "hospital": {"coordinates": null, "classification": "HAZ"},
+                "train station": {"coordinates": null, "classification": "HAZ"},
+                "school": {"coordinates": null, "classification": "HAZ"},
+                "mall": {"coordinates": null, "classification": "POI"},
+                "bank": {"coordinates": null, "classification": "POI"},
+                "restaurant": {"coordinates": null, "classification": "POI"},
+                "petrol station": {"coordinates": null, "classification": "HAZ"},
+                "bakery": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "verbal_input_complex2": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "stadium": {"coordinates": null, "classification": "POI"},
+                "medical clinic": {"coordinates": null, "classification": "POI"},
+                "post office": {"coordinates": null, "classification": "POI"},
+                "hotel": {"coordinates": null, "classification": "POI"},
+                "library": {"coordinates": null, "classification": "POI"},
+                "bakery": {"coordinates": null, "classification": "HAZ"},
+                "bus terminal": {"coordinates": null, "classification": "HAZ"},
+                "technology hub": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_simple1": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "restaurant": {"coordinates": null, "classification": "HAZ"},
+                "petrol station": {"coordinates": null, "classification": "HAZ"},
+                "school": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "verbal_input_simple2": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "bank": {"coordinates": null, "classification": "POI"},
+                "hospital": {"coordinates": null, "classification": "POI"},
+                "mall": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_complex3": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "community center": {"coordinates": null, "classification": "POI"},
+                "cinema": {"coordinates": null, "classification": "POI"},
+                "mosque": {"coordinates": null, "classification": "POI"},
+                "power plant": {"coordinates": null, "classification": "HAZ"},
+                "factory": {"coordinates": null, "classification": "HAZ"},
+                "warehouse": {"coordinates": null, "classification": "HAZ"},
+                "parking garage": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_complex4": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "sports center": {"coordinates": null, "classification": "POI"},
+                "church": {"coordinates": null, "classification": "POI"},
+                "temple": {"coordinates": null, "classification": "POI"},
+                "university": {"coordinates": null, "classification": "POI"},
+                "water treatment plant": {"coordinates": null, "classification": "HAZ"},
+                "shopping center": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_simple3": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "convention center": {"coordinates": null, "classification": "POI"},
+                "pharmacy": {"coordinates": null, "classification": "POI"},
+                "recycling center": {"coordinates": null, "classification": "HAZ"},
+                "office building": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_simple4": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "gym": {"coordinates": null, "classification": "POI"},
+                "youth center": {"coordinates": null, "classification": "POI"},
+                "senior center": {"coordinates": null, "classification": "POI"},
+                "public market": {"coordinates": null, "classification": "HAZ"},
+                "daycare center": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_complex5": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "library": {"coordinates": null, "classification": "POI"},
+                "community center": {"coordinates": null, "classification": "POI"},
+                "mosque": {"coordinates": null, "classification": "POI"},
+                "stadium": {"coordinates": null, "classification": "POI"},
+                "swimming pool": {"coordinates": null, "classification": "POI"},
+                "pharmacy": {"coordinates": null, "classification": "POI"},
+                "hotel": {"coordinates": null, "classification": "HAZ"},
+                "factory": {"coordinates": null, "classification": "HAZ"},
+                "power plant": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_complex6": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "park": {"coordinates": null, "classification": "POI"},
+                "temple": {"coordinates": null, "classification": "POI"},
+                "shopping center": {"coordinates": null, "classification": "POI"},
+                "supermarket": {"coordinates": null, "classification": "POI"},
+                "post office": {"coordinates": null, "classification": "POI"},
+                "train station": {"coordinates": null, "classification": "HAZ"},
+                "petrol station": {"coordinates": null, "classification": "HAZ"},
+                "warehouse": {"coordinates": null, "classification": "HAZ"},
+                "school": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_simple5": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "church": {"coordinates": null, "classification": "POI"},
+                "daycare center": {"coordinates": null, "classification": "POI"},
+                "water treatment plant": {"coordinates": null, "classification": "HAZ"},
+                "technology hub": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_complex7": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "convention center": {"coordinates": null, "classification": "POI"},
+                "university": {"coordinates": null, "classification": "POI"},
+                "sports center": {"coordinates": null, "classification": "POI"},
+                "cinema": {"coordinates": null, "classification": "POI"},
+                "youth center": {"coordinates": null, "classification": "POI"},
+                "medical clinic": {"coordinates": null, "classification": "POI"},
+                "senior center": {"coordinates": null, "classification": "POI"},
+                "office building": {"coordinates": null, "classification": "HAZ"},
+                "recycling center": {"coordinates": null, "classification": "HAZ"},
+                "bus terminal": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_simple6": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "bakery": {"coordinates": null, "classification": "POI"},
+                "police station": {"coordinates": null, "classification": "POI"},
+                "public market": {"coordinates": null, "classification": "POI"},
+                "parking garage": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "verbal_input_complex8": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "hospital": {"coordinates": null, "classification": "POI"},
+                "mall": {"coordinates": null, "classification": "POI"},
+                "fire station": {"coordinates": null, "classification": "POI"},
+                "police station": {"coordinates": null, "classification": "POI"},
+                "bank": {"coordinates": null, "classification": "HAZ"},
+                "restaurant": {"coordinates": null, "classification": "HAZ"},
+                "library": {"coordinates": null, "classification": "HAZ"},
+                "factory": {"coordinates": null, "classification": "HAZ"},
+                "power plant": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "messy_input_1": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "bakery": {"coordinates": null, "classification": "HAZ"},
+                "school": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "messy_input_2": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "restaurant": {"coordinates": null, "classification": "HAZ"},
+                "school": {"coordinates": null, "classification": "POI"},
+                "petrol station": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "messy_input_3": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "mall": {"coordinates": null, "classification": "HAZ"},
+                "restaurant": {"coordinates": null, "classification": "HAZ"},
+                "bank": {"coordinates": null, "classification": "POI"},
+                "hospital": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "messy_input_4": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "petrol station": {"coordinates": null, "classification": "HAZ"},
+                "school": {"coordinates": null, "classification": "POI"},
+                "bank": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "messy_input_5": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "restaurant": {"coordinates": null, "classification": "HAZ"},
+                "petrol station": {"coordinates": null, "classification": "HAZ"},
+                "mall": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "messy_input_6": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "bank": {"coordinates": null, "classification": "POI"},
+                "bakery": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "messy_input_7": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "hospital": {"coordinates": null, "classification": "HAZ"},
+                "mall": {"coordinates": null, "classification": "POI"},
+                "school": {"coordinates": null, "classification": "HAZ"},
+                "petrol station": {"coordinates": null, "classification": "POI"},
+                "restaurant": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "messy_input_8": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "bank": {"coordinates": null, "classification": "HAZ"},
+                "hospital": {"coordinates": null, "classification": "POI"},
+                "school": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "messy_input_9": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "restaurant": {"coordinates": null, "classification": "POI"},
+                "mall": {"coordinates": null, "classification": "HAZ"},
+                "bakery": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "messy_input_10": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "school": {"coordinates": null, "classification": "POI"},
+                "bank": {"coordinates": null, "classification": "POI"},
+                "petrol station": {"coordinates": null, "classification": "HAZ"},
+                "restaurant": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "advanced_messy_1": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "bakery": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "advanced_messy_2": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "school": {"coordinates": null, "classification": "POI"},
+                "restaurant": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "advanced_messy_3": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "bakery": {"coordinates": null, "classification": "HAZ"},
+                "hospital": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "advanced_messy_4": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "petrol station": {"coordinates": null, "classification": "HAZ"},
+                "restaurant": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "advanced_messy_5": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "school": {"coordinates": null, "classification": "POI"},
+                "restaurant": {"coordinates": null, "classification": "HAZ"},
+                "petrol station": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "advanced_messy_6": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "hospital": {"coordinates": null, "classification": "POI"},
+                "mall": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "advanced_messy_7": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "bank": {"coordinates": null, "classification": "HAZ"},
+                "bakery": {"coordinates": null, "classification": "HAZ"},
+                "mall": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "advanced_messy_8": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "hospital": {"coordinates": null, "classification": "POI"},
+                "mall": {"coordinates": null, "classification": "POI"}
+            }
+        },
+        "advanced_messy_9": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "school": {"coordinates": null, "classification": "POI"},
+                "restaurant": {"coordinates": null, "classification": "HAZ"}
+            }
+        },
+        "advanced_messy_10": {
+            "locations_in_the_map_and_the_corresponding_coordinates": {
+                "mall": {"coordinates": null, "classification": "HAZ"},
+                "bakery": {"coordinates": null, "classification": "POI"},
+                "bank": {"coordinates": null, "classification": "POI"}
+            }
+        }
+    }
+    
